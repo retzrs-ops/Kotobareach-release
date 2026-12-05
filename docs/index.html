@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kotobareach（コトバリーチ）説明書 v1.040</title>
+<title>Kotobareach（コトバリーチ）説明書 v1.041</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
@@ -159,7 +159,7 @@ p.site-link{max-width:1120px;margin:32px auto 0;padding:0 20px;text-align:center
     <div>
       <h1 class="wordmark">Kotobareach<span class="kana">コトバリーチ</span></h1>
       <p class="lead">話した日本語は英語に、相手の英語は日本語に。翻訳した字幕を、手元のスマホやタブレットに表示します。ゲームのボイスチャットで英語のやり取りを手助けする、Windows 用の無料アプリです。</p>
-      <span class="ver">説明書 v1.040（2026年11月）</span>
+      <span class="ver">説明書 v1.041（2026年11月）</span>
       <div class="cta">
         <a class="btn" id="dl" href="#">ダウンロード</a>
         <a class="btn ghost" href="#start">はじめての設定へ</a>
@@ -448,7 +448,7 @@ p.site-link{max-width:1120px;margin:32px auto 0;padding:0 20px;text-align:center
 <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="メイン画面">
   <rect class="u-win" x=".5" y=".5" width="639" height="339" rx="8"/>
   <path class="u-title" d="M8 .5h624a7.5 7.5 0 0 1 7.5 7.5v24H.5V8A7.5 7.5 0 0 1 8 .5z"/>
-  <text class="u-b" x="16" y="21">Kotobareach v1.040　[音声認識: GPU]</text>
+  <text class="u-b" x="16" y="21">Kotobareach v1.041　[音声認識: GPU]</text>
   <rect class="u-dark" x="16" y="44" width="608" height="112" rx="6"/>
   <text class="u-teal" x="30" y="66">相手の声　英語 → 日本語（パソコンの音）</text>
   <rect x="510" y="52" width="100" height="22" rx="11" fill="none" stroke="#4FC1C9"/><text class="u-teal" x="560" y="67" text-anchor="middle">聞き取り: ON</text>
@@ -531,7 +531,7 @@ p.site-link{max-width:1120px;margin:32px auto 0;padding:0 20px;text-align:center
       <ul>
         <li><b>クラウドの翻訳サービス：</b>精度は高め。無料サービスの回数を自分の声の分に残すため、呼び出しは控えめにしています</li>
         <li><b>ローカル翻訳 FuguMT：</b>パソコンの中で訳します。軽くて回数制限なし。精度はやや低め。初回使用時に必要なファイルを約125MBダウンロードします</li>
-        <li><b>ローカル LLM HY-MT1.5：</b>FuguMT より自然な訳になりやすい翻訳用 AI。先に「PC・部品」タブでダウンロード（約1.2GB）が必要です。EU・英国・韓国では使えません</li>
+        <li><b>ローカル LLM PLaMo 3 Translate：</b>FuguMT より自然な訳になりやすい翻訳用 AI（PLaMo 3 Translate 0.8B）。GPU があれば GPU で、なければ CPU で動きます。先に「設定」→「PC・部品」の追加コンポーネントで導入（約0.6GB）が必要です</li>
         <li><b>クラウド優先・使えないときは FuguMT <span class="since">v1.030〜</span>：</b>ふだんはクラウドで訳し、無料サービスの回数制限（429）などでクラウドが全部使えないときだけ、FuguMT で訳します（英語→日本語のみ。初回使用時に約125MBダウンロードします）</li>
       </ul>
 
@@ -570,9 +570,9 @@ p.site-link{max-width:1120px;margin:32px auto 0;padding:0 20px;text-align:center
       </figure>
       <h4>自分の声の翻訳の方法</h4>
       <ul>
-        <li><b>クラウド優先・使えないときはローカル LLM</b>（おすすめ・既定）</li>
-        <li><b>クラウドのみ</b></li>
-        <li><b>ローカル LLM のみ</b>：回数制限なし。精度はクラウドより低めのことがあります</li>
+        <li><b>クラウド優先・使えないときはローカル LLM PLaMo 3 Translate</b>（おすすめ・既定）</li>
+        <li><b>クラウドのみ</b>（高精度・回数の制限あり）</li>
+        <li><b>ローカル LLM PLaMo 3 Translate のみ</b>（自然な訳・追加コンポーネントが必要）：回数制限なし。精度はクラウドより低めのことがあります</li>
         <li><b>クラウド優先・使えないときはローカル翻訳 FuguMT</b> / <b>ローカル翻訳 FuguMT のみ（軽い）</b>：CPU で動くので GPU のメモリを使いません。初回使用時に必要なファイルを約245MBダウンロードします</li>
       </ul>
       <h4>相手の声の翻訳</h4>
@@ -663,7 +663,7 @@ p.site-link{max-width:1120px;margin:32px auto 0;padding:0 20px;text-align:center
       <ul>
         <li>保存先は <code>%LOCALAPPDATA%\Kotobareach</code>。管理者権限は不要です</li>
         <li>赤字で「導入済みですが使えません」と出たら「再インストール」を、ドライバーを更新したあとは「もう一度試す」を押します</li>
-        <li>「ローカル翻訳 LLM（HY-MT1.5）」（約1.2GB）も、使いたい人だけこのタブでダウンロードします</li>
+        <li>「ローカル翻訳 LLM（PLaMo 3 Translate 0.8B）」（約0.6GB）も、使いたい人だけ、このタブの追加コンポーネントで導入します</li>
       </ul>
       <p class="note">グラフィックドライバーは最新にしてください。
         <a href="https://www.nvidia.com/ja-jp/drivers/" target="_blank" rel="noopener">NVIDIA</a> ／
@@ -721,6 +721,12 @@ p.site-link{max-width:1120px;margin:32px auto 0;padding:0 20px;text-align:center
     <!-- ================= history ================= -->
     <section id="history">
       <h2>バージョン履歴</h2>
+      <h3>v1.041（2026-12）</h3>
+      <ul>
+        <li>ローカル翻訳 LLM を、HY-MT1.5 から PLaMo 3 Translate 0.8B に入れ替えました。訳が自然になり、速く、GPU のメモリも少なくて済みます（約0.6GB）。GPU があれば GPU で、なければ CPU で動きます。「設定」→「PC・部品」の追加コンポーネントで導入します。HY-MT1.5 を使っていた方は、取り直してください（古いファイルは起動時に自動で消えます）。</li>
+        <li>自分の声・相手の声の「翻訳の方法」の名前と説明を、同じ言い回しにそろえました（選んでいた方法はそのままです）。</li>
+        <li>配布物が小さくなりました（約400MB → 約300MB）。</li>
+      </ul>
       <h3>v1.040（2026-11）</h3>
       <ul>
         <li>配信アシスタント「Kotobot」へ、聞き取った日本語を送る機能を追加しました（初めはオフ）。「設定」→「自分の声」の「Kotobot 連携」でオンにします。</li>
@@ -861,11 +867,11 @@ p.site-link{max-width:1120px;margin:32px auto 0;padding:0 20px;text-align:center
       <ul>
         <li>音声認識：<a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener">faster-whisper</a>、<a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">whisper.cpp</a>（AMD / Intel 用、Vulkan 版）、<a href="https://huggingface.co/kotoba-tech/kotoba-whisper-v2.0" target="_blank" rel="noopener">kotoba-whisper v2.0</a></li>
         <li>ローカル翻訳 FuguMT（CC BY-SA 4.0）：英→日 <a href="https://huggingface.co/staka/fugumt-en-ja" target="_blank" rel="noopener">staka/fugumt-en-ja</a>（変換版 <a href="https://huggingface.co/jkawamoto/fugumt-en-ja-ct2" target="_blank" rel="noopener">jkawamoto/fugumt-en-ja-ct2</a>）、日→英 <a href="https://huggingface.co/staka/fugumt-ja-en" target="_blank" rel="noopener">staka/fugumt-ja-en</a>（変換版 <a href="https://huggingface.co/shift-ykurami/fugumt-ja-en-ct2-f32" target="_blank" rel="noopener">shift-ykurami/fugumt-ja-en-ct2-f32</a>）</li>
-        <li>ローカル LLM：Tencent HY-MT1.5-1.8B（GGUF 版、Tencent HY Community License。EU・英国・韓国では使用不可）と <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>（MIT）</li>
+        <li>ローカル LLM：PLaMo 3 Translate 0.8B（Preferred Networks、<a href="https://plamo.preferredai.jp/info/plamo-community-license-en" target="_blank" rel="noopener">PLaMo コミュニティライセンス</a>。非商用）。Built with PLaMo。実行には <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>（MIT）を使います</li>
         <li>画面（GUI）：<a href="https://doc.qt.io/qtforpython-6/" target="_blank" rel="noopener">PySide6 / Qt for Python</a>（LGPL v3）。Qt の部品は DLL のままフォルダに入っており、差し替えられます。Qt のソースコードは <a href="https://download.qt.io/" target="_blank" rel="noopener">download.qt.io</a> で入手できます</li>
         <li>そのほかの部品（numpy、CTranslate2、onnxruntime、requests など）のライセンスは、同梱の <code>THIRD_PARTY_LICENSES.txt</code> に載せています</li>
       </ul>
-      <p class="note">Tencent はこのアプリに関係・協力・推奨をしていません。（Tencent is not affiliated with, associated with, sponsoring, or endorsing this application.）</p>
+      <p class="note">PLaMo 3 Translate は Preferred Networks, Inc. のモデルで、PLaMo コミュニティライセンスに従い、非商用で使っています。Built with PLaMo.</p>
     </section>
   </main>
 </div>

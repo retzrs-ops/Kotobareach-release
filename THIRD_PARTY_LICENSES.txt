@@ -62,7 +62,7 @@ Each component below is distributed under its own license.
 
 実行時にダウンロードするモデル（同梱はしていません） / Models downloaded at run time (not bundled):
   Whisper / faster-whisper models (MIT), kotoba-whisper (Apache-2.0), FuguMT (CC BY-SA 4.0),
-  Tencent HY-MT1.5 (Tencent HY Community License), llama.cpp (MIT)
+  PLaMo 3 Translate 0.8B (PLaMo Community License, https://plamo.preferredai.jp/info/plamo-community-license-en . Built with PLaMo), llama.cpp (MIT)
 
 
 ==============================================================================
